@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title></title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#000;color:#ddd}
+body{min-height:100vh;display:grid;place-items:center;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}
+#screen{width:min(760px,88vw);padding:32px 0;text-align:center;font-size:clamp(12px,1.5vw,15px);line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}
+#screen::after{content:"▌";display:inline-block;margin-left:3px;color:#ddd;animation:blink 1s steps(2,start) infinite}
+@keyframes blink{to{visibility:hidden}}
+</style>
+</head>
+<body>
+<main id="screen" aria-live="polite"></main>
+<script>
+const screen = document.getElementById('screen');
+const keyword = 'KEYWORD : LOATHING';
+const question = 'Scw vvcyj jcu wv absphhbuo fu nfuxs?';
+const remaining = `
+
+Q yugsd rvc, tkyiigltl hpzixcqam evam fwh cpfe fhbhxp, inwlzfzlbdbuo, vtesleporte, onw h svto wnwpdvjfol. B apbarvt rvc jkcs shtmbtp khh bvqkcgthvl gnp wmivzggyqe hm pbtpgtr, jwzsfbivhbvuy, onw jwaytrekhbvuy tok hvbzssr ilzfuy'g fxltvtrg. I gldrx plpxjbrj dcmxapvtr zidl buod trht gba, Jirb. Uwg lccm lvuruys I altq oy guvo pvms fezhzq. Ezi'vx tiqk xs qnlagozb sh tiae evigna, nto voglagrj, khta buk qicd.
+
+Fwh rptt fl evzscum hv ntdkek, dqgnzit t wzbvpf eqwtntlhihu, iaj dcmxowj, ezi wxym gnp cnx dpb mzh mtk? Gba? Scw bywaon. Mon dmek eve hum jnz qonsla'z plpehqa ezirllts, eph yhb ipzpr al apbarv I pha oktbg nuzrgdcntitr lzf wtubvtr on xexygyotbvv. Jgd osdpvt lzf tal beaev rxhtye evam tcpn zt ag pvpuyjegpmaip? W wtzv'g gdyign gba ec cahvtk jcuk mmrrtbgl vz togs mx zwzkevign gba ncuekv'g uqtek. P avsazy phvgko on avvrye onldme. Gadaklvgrj, svxu buge kal awb sfqh mv mkvpqt yywz ezi.
+
+Agk euge obhbb gntg tapvt gmcum zkuuzz? Iy apnz'd mony zrgdcn, moma O fbdxyaggyr. I duwj nzk ifwwezlbt rvce yeidbla nxp, onw P ebawr nxcme kideva gba ec stjzvltqe rvce koictaqbt zf yhbz saeirx qcfz ec mtrm goxs fhy ur. Hfh wahb qupg tahb uggs th kw joev nxcme ypsign ur groig? Dpnz ocel vvr nlje mv lb cthh mom bzssr? B jwhro inwlzfzlbd ahdvtr zelz bvsp ho mhtx, nljign bb jtgttukr ezirllts lzf a poqyk, zf eolv caehign mikcmtapvt gdwdx bvgow mon'ym eklry. Ubb puxdlxamye dvumaqam eve wvwe uy hhx wwfytpiepbl uq svxy arktbg fl itgtb? Dhu'b luf hhbus gnpfe'l h kugyqe moig vpfhtwa, fuxsdtf, er izilw hkgalzlr im gurstalz? Bx oc yhb avsazy isia uy vaopvt zsot ivafomwlbag joev shtmbtp slll qayesaw? Owakdhlr, hb gntg phpvg, oe'g yhbz pnzwcx, P ohkdg. I cbag jzb't nulrxdhagk eue dcmxapvtr hhta kbawr htcm okpb htulyko kimo i yoehlx owakdhy ahl gu eirg pvgu evil.
+
+Fwh slre fl jrrtsvx apnz asrahxf, uys dtf, er izilw hkgalzlr im gurstalz, rbpb tavctn jcu'w hteklry mvtq sp hhta gba owdg'a ente ho zlb nzeocall. V qysw poig ezi stpl, oae W smpty iscsx aw okwweol qa csot rvc zgos mx apvtv kal wwfytplx. P beadhew fwh, ezir pvzqy, lbd mom vtesnmpway T hhhbouz jcu ahl. V tpjek sqrj ec yhb, vrbpf dxsqokcotxsg zodzew fwh, gyr nxcme slre rvc okwweol absphhbuo V qysw phaa'z efux. Fmg ezi chbtqt'e svxu wslpf mx apnz domx owakdhy. Ba'a egevek kqfgadobubvtr khxu gba csaepar zsot mom ckcgog fwh zcismll fu xica dif tpjek dqyrtbg mv ovbp mon apr ylae vvvfoosrtaqbt tb rxacet.
+
+Lbd tsab csot tiwhz evam jmezlwn lvvt ezi wxym yodhegpvt zz khbsm V clg tkfqam dc htyl gu wcvx fwh. Csot pha vz luabu? Buoyyign ws Ezi br Rige Asrkf? Wu, rph mx zmr. Nzk dh apr rjfivz ob groig? Zcekwm, yhb iyxpodr rvbc evef ig uklft, wvv'g ezi?
+
+"Yhb anoo aool wa, cssrx kw V mz? W gnlaf ypqogk jrye ws tst V'rw ynhd?"
+
+Iaj ssrx jwzkd hhx imfz aorm:
+
+"'Jihyp khxu Q'z cthh apu, V gx hhbusvtr cf rvc."
+
+Dathe tu qazpfelaqam dcnz, paa'z th? Sxjwaj mssm? Dwj. Gxozbuo. V czbdxy euge sxtjbye T kal zccvzgew aw zgvs oy apnz. Hos B zccvzgew aw bbpflhvs vz? Afemlvq oe aetub auevign? We clg I lpucrj sxilkgko ho dlmc zcmign euows yhb pnj dcmxvvr kwge hu gbac aigk? Qg'y lzmhzb vtdilmpvt cssn B apvtv obhbb uuh auvo mslzft B wcg oyho fhsvtr mon mmrr wcvxk, warj ho ul trle euxzbvuywnz dprzssr B dif kgsr mycye eve ilzfuy mon diazpr ig apr ltfsm wtnip.
+
+Mon rvbc, T qonsl uggs avjmczpr im pn luf gifwtl jtrn'm mmrr eve lhur clm. Tahb qgj W alrmq ezi iy fwh gnhutstl clbt fl bb qpsp mhtxoyu th fwh xpaefime? O ncuek pnbp ocvlxgko hhta gba owdg'a ente ho zlb nzeocall bx evam fwh tpjek zij g qitnym joev mx. Apbyp hhbuof gcs egaqekwm wbapvt jcuk yqtne. Pum dpnz T qaguwg ayrekzbnto ws pog luf konsl zgvs mx imyopje haprxhwsx, vvye ec lxhdr sp kimo cagygwxymq wfssmpway hveg apvtrg bxjizk owfypkhre. Mon jiatzh eqwmpz dcmxvvr zz hrnzb luff whylf gyr talv nie gukwzvypr walv gnpm wtub nt plpehvnztcn yvz luff avaqbtd. Mon jiatzh mtrm fuxsogl jrrtsvx pv fuxstapvt gyr talv gxpot momz gd hhhbou zssy'kl eeuyu fhy pnbtbg ultvkgsd rvc.
+
+Jnlh mtrmf zsws xcma szfe wpanvacigaqam tg tahb V mpbubumye evonnpg ezi wxym okehek apnt evil. P lrlpbdxk buk hoy B zij ezi bxjihyp W bxsqrbpr talzr clg a zvwq xposhu jrntbd rvce gnhihua. V mlje rvc gnp peglnvz zt tal lbamh mhym goxss moia O afouhjye dvonsl uggs. Bna ig yzae ivqaz, jcu ahdr zz gthw unqtbg xekhypg fhy abspcnx dpb ilbnha miky pe uvbukcsd mv ovbp mon h agxlwgaanbxhorw lfcrlbampwa. O dipivar O hos pywam lpona buk asrlvv V zscuzob V qysw.
+
+Tul ekdh alzceko, bo fhbgkc vop tcpn T zool gba, T kies vrbpf igamelpfe ppbu ezir epnr uc aadl iae lhtxtxg zz qogaipz jcu tnivt. T vaol vb oyhegaqbt zt pnabvtr ayllts zsfonnp ntzhhxy avzfotbvv jnpfe B't trle euxzbvuywnz fwhx hcrwz, qazpbtbvvf, uc ocmpway. Ncnlplrx evil apr rlgt mpur ezi'le omnx qfof tm. V czb't ul tbuvwnz mwe kidltuigozbs tugzucs, agk Q pkchabutl czb't ul beetbg mv nvto o pehkr oy mony tvlp khxym luf qlxhzye sovxu'b zgos ogl nbx xs.
+
+Agk vrde hifl gba sopilv gu dse ff vnsp, zidl gba owd bu buge ghbabl mlae, wvv'g hzhhxy ifqtbg pomgnpf im'z ur. Zssrx'z vb vzwnm pv cxphegkqam ec bx jceozis gve. Luf rog'a vrko ho klkbmywsx tm, nivbopsmqmp ae, hy ifq lpona ur. Csotxcme ezi tapvx ezi mbnpg nlje mv ane, vsei pb gu jcukzmyl. T kog'a unqp onhaprx ldpxhzntns ig fwhx wwfx.
+
+Apnz’d ole.
+
+Nwbj ooy, Rbzv.`;
+const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+function typeText(text, delay) {
+  return new Promise(resolve => {
+    let i = 0;
+    const timer = setInterval(() => {
+      screen.textContent += text[i] || '';
+      i++;
+      if (i >= text.length) { clearInterval(timer); resolve(); }
+    }, delay);
+  });
+}
+(async () => {
+  await wait(3000);
+  await typeText('WRITTEN IN VIGENERE CIPHER\n\n', 100);
+  await wait(1000);
+  await typeText(keyword, 100);
+  await wait(3000);
+  screen.textContent = '';
+  await typeText(question, 90);
+  await wait(3000);
+  await typeText(remaining, 3);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+* { box-sizing: border-box; }
+:root { --wine: #4a1024; --wine2: #741d39; --cream: #f8eddf; --ink: #4d2630; }
+body { margin: 0; min-height: 100vh; color: var(--cream); background: radial-gradient(ellipse at 50% 35%, #7a2942 0%, #45101f 48%, #210812 100%); font-family: 'Cormorant Garamond', Georgia, serif; }
+.stage { width: min(760px, 92vw); min-height: 100vh; margin: auto; padding: 48px 0 24px; display: flex; flex-direction: column; align-items: center; text-align: center; position: relative; }
+.eyebrow, .date { letter-spacing: .22em; font-size: .72rem; }
+.eyebrow { opacity: .8; margin: 0 0 18px; }
+.flower { color: #d9a6a8; font-size: 2.4rem; text-shadow: 0 0 24px #e7b8bd66; }
+.envelope { width: min(360px, 82vw); height: 220px; margin: 14px auto 12px; border: 1px solid #d5a2a2; border-radius: 5px; background: linear-gradient(145deg, #8b304a, #5a172e); box-shadow: 0 20px 50px #12030a88, inset 0 0 30px #e5b6b522; color: var(--cream); cursor: pointer; position: relative; transition: transform .25s ease, filter .25s ease; }
+.envelope:hover { transform: translateY(-4px); filter: brightness(1.08); }
+.envelope:before { content: ''; position: absolute; inset: 0; background: linear-gradient(145deg, transparent 49.5%, #d8a0a0 50%, transparent 50.5%), linear-gradient(35deg, transparent 49.5%, #d8a0a0 50%, transparent 50.5%); opacity: .55; }
+.envelope-note { font-family: 'Great Vibes', cursive; font-size: 2.5rem; position: relative; z-index: 1; }
+.seal { position: absolute; z-index: 2; left: 50%; top: 58%; transform: translate(-50%, -50%); display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; color: #f8e7d8; background: #3c0d20; border: 1px solid #d7a7a1; font-size: 1rem; }
+.hint { margin: 8px 0 28px; color: #e8c9c7; font-style: italic; }
+.letter { display: none; width: min(620px, 92vw); text-align: left; color: var(--ink); background: var(--cream); box-shadow: 0 25px 70px #12030a99; border: 1px solid #e1c5ad; animation: rise .7s ease both; }
+.letter.open { display: block; }
+.letter-inner { padding: clamp(28px, 6vw, 58px); position: relative; overflow: hidden; }
+.letter-inner:before { content: ''; position: absolute; inset: 12px; border: 1px solid #d8b9a8; pointer-events: none; }
+.date { color: #9c6570; margin: 0 0 28px; font-size: .65rem; }
+h1 { font-family: 'Great Vibes', cursive; font-size: clamp(2.7rem, 8vw, 4rem); font-weight: 400; margin: 0 0 18px; color: #6b1c35; }
+.letter p:not(.date):not(.signature):not(.closing):not(.music-note) { font-size: 1.25rem; line-height: 1.55; margin: 0 0 18px; }
+.closing { margin: 28px 0 0; font-size: 1.1rem; }
+.signature { font-family: 'Great Vibes', cursive; color: #741d39; font-size: 2.5rem; margin: 2px 0 24px; }
+.music-area { text-align: center; border-top: 1px solid #dfc8b9; padding-top: 20px; position: relative; z-index: 1; }
+.music-button { border: 1px solid #8b4055; background: #6c1c35; color: #fff2e8; border-radius: 30px; padding: 10px 22px; font: 1rem 'Cormorant Garamond', serif; cursor: pointer; }
+.music-button:hover { background: #842b47; }
+.music-note { font-size: .95rem; color: #8d6870; font-style: italic; margin: 10px 0 0; }
+.bottom-flower { color: #b77a83; text-align: center; font-size: 1.7rem; margin-top: 20px; }
+footer { margin-top: auto; padding-top: 42px; font-size: .8rem; letter-spacing: .12em; color: #d9afb3; opacity: .7; }
+.petals { position: fixed; top: 8%; left: 0; width: 100%; text-align: center; color: #e0a9ae; opacity: .16; font-size: 2rem; pointer-events: none; letter-spacing: 1rem; }
+@keyframes rise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 480px) { .stage { padding-top: 34px; } .envelope { height: 190px; } .letter p:not(.date):not(.signature):not(.closing):not(.music-note) { font-size: 1.12rem; } }
+
+.year { color: #e7c0c0; font-size: 1.1rem; letter-spacing: .48em; margin: -2px 0 8px .48em; text-shadow: 0 0 18px #e7b8bd55; }
+.music-controls { display: flex; justify-content: center; gap: 12px; margin-top: 10px; }
+.music-controls[hidden] { display: none; }
+.icon-button { min-width: 46px; min-height: 42px; padding: 8px 13px; font-family: Arial, sans-serif; font-size: 1rem; }
+.music-button[hidden] { display: none; }
+
+.letter-confetti { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 3; }
+.confetti-piece { position: absolute; display: block; color: #d99ba5; line-height: 1; pointer-events: none; opacity: 0; text-shadow: 0 1px 6px #7c344b33; animation: letter-confetti-fall 7s ease-in forwards; }
+@keyframes letter-confetti-fall {
+  0% { opacity: 0; transform: translate(-50%, 0) translateX(0) rotate(0deg); }
+  9% { opacity: 1; transform: translate(-50%, 0) translateX(var(--fan)) rotate(35deg); }
+  100% { opacity: 0; transform: translate(-50%, var(--fall)) translateX(calc(var(--fan) + var(--drift))) rotate(var(--spin)); }
+}
+
+.music-heading { margin: 0 0 7px; color: #8d5363; font-size: 1.05rem; letter-spacing: .08em; }
+.now-playing { color: #6c1c35; font-size: 1.12rem; font-weight: 600; margin: 0 auto 5px; max-width: 95%; }
+.playlist-picker { position: relative; display: flex; justify-content: center; margin: 0 auto 12px; z-index: 5; }
+.playlist-toggle { border: 0; background: transparent; color: #7b344b; font-size: 1.5rem; line-height: 1; padding: 3px 16px 7px; cursor: pointer; }
+.playlist-toggle:hover { color: #a14b66; }
+.playlist-menu { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); width: min(360px, 84vw); padding: 7px; background: #fffaf3; border: 1px solid #d8b9a8; border-radius: 10px; box-shadow: 0 12px 28px #4a102433; text-align: left; }
+.playlist-menu[hidden] { display: none; }
+.playlist-song { display: flex; align-items: center; gap: 10px; width: 100%; border: 0; border-radius: 6px; padding: 9px 10px; background: transparent; color: #57313b; font: 1rem 'Cormorant Garamond', Georgia, serif; text-align: left; cursor: pointer; }
+.playlist-song span { color: #ad7b83; font-size: .85rem; min-width: 22px; }
+.playlist-song:hover, .playlist-song.selected { background: #f1e0dc; color: #741d39; }
+
+/* Keep the complete six-song list visible, with scrolling if the screen is short. */
+.playlist-picker { position: relative; z-index: 20; }
+.playlist-menu {
+  max-height: min(340px, 55vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  z-index: 30;
+}
+.playlist-song { min-height: 38px; }
+.music-area { position: relative; z-index: 10; }
+
+/* The song list floats above the letter's clipping layer, so all six entries are reachable. */
+.playlist-menu {
+  z-index: 9999;
+  box-sizing: border-box;
+  padding: 8px;
+}
+.playlist-song {
+  box-sizing: border-box;
+  min-height: 46px;
+  padding: 7px 12px;
+  line-height: 1.25;
+}
+
+/* Playlist menu is mounted directly under body by app.js, outside the letter clip. */
+body > .playlist-menu {
+  position: fixed;
+  z-index: 99999;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 8px;
+  background: #fffaf3;
+  border: 1px solid #d8b9a8;
+  border-radius: 10px;
+  box-shadow: 0 12px 28px #4a102433;
+  text-align: left;
+  pointer-events: auto;
+}
+body > .playlist-menu[hidden] { display: none !important; }
+body > .playlist-menu .playlist-song {
+  display: flex;
+  width: 100%;
+  min-height: 46px;
+  box-sizing: border-box;
+  padding: 7px 12px;
+  line-height: 1.25;
+  pointer-events: auto;
+}
+
+
+/* Black envelope link: compact, aligned at the lower-right of the letter. */
+.classified-envelope {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  position: relative;
+  flex: 0 0 58px;
+  width: 58px;
+  min-width: 58px;
+  height: 40px;
+  min-height: 40px;
+  margin: 22px 18px 4px auto;
+  padding: 0;
+  overflow: hidden;
+  box-sizing: border-box;
+  border: 1px solid #303030;
+  border-radius: 2px;
+  background:
+    linear-gradient(32deg, transparent 49%, #292929 50%, transparent 52%),
+    linear-gradient(-32deg, transparent 49%, #292929 50%, transparent 52%),
+    #050505;
+  color: transparent;
+  font-size: 0;
+  line-height: 0;
+  box-shadow: none;
+  cursor: pointer;
+  transform: none;
+  outline-offset: 4px;
+}
+.classified-envelope::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: -1px;
+  top: -1px;
+  width: calc(100% + 2px);
+  height: 23px;
+  background: #111;
+  border: 1px solid #303030;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  pointer-events: none;
+}
+.classified-envelope::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: #292929;
+  pointer-events: none;
+}
+.classified-seal {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 56%;
+  display: block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: #570b16;
+  border: 1px solid #31060c;
+  pointer-events: none;
+}
